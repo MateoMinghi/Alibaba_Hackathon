@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVault Corp | Management Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🎮</span>
+                <h1>GameVault</h1>
+            </div>
+            <nav>
+                <div class="nav-item active" data-view="dashboard">Dashboard</div>
+                <div class="nav-item" data-view="ai-hub">AI Recommendation Hub</div>
+                <div class="nav-item" data-view="catalog">Store Management</div>
+            </nav>
+            <div class="store-selector-container">
+                <label>Active Tenant</label>
+                <select id="storeSelector">
+                    <option value="store_alpha">Store Alpha</option>
+                    <option value="store_beta">Store Beta</option>
+                    <option value="store_gamma">Store Gamma</option>
+                    <option value="store_delta">Store Delta</option>
+                    <option value="store_epsilon">Store Epsilon</option>
+                </select>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header>
+                <div class="header-info">
+                    <h2 id="viewTitle">Analytics Overview</h2>
+                    <p id="storeIdDisplay">store_alpha</p>
+                </div>
+                <div class="header-actions">
+                    <div class="status-badge" id="apiStatus">
+                        <span class="status-dot"></span>
+                        TiDB Cloud Connected (TiFlash Active)
+                    </div>
+                </div>
+            </header>
+
+            <section id="dashboardView" class="view">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Total Revenue</h3>
+                        <p class="value" id="statTotalRevenue">$0.00</p>
+                        <span class="trend up">↑ 12.5%</span>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Total Orders</h3>
+                        <p class="value" id="statTotalOrders">0</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Avg Order Value</h3>
+                        <p class="value" id="statAvgOrder">$0.00</p>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Sales by Genre (TiFlash Columnar)</h3>
+                        <canvas id="genreChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Revenue Trend (7-Day)</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3>Top Selling Titles (This Week)</h3>
+                    <table id="topTitlesTable">
+                        <thead>
+                            <tr>
+                                <th>Game Title</th>
+                                <th>Genre</th>
+                                <th>Units Sold</th>
+                                <th>Platform</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="aiHubView" class="view hidden">
+                <div class="ai-header">
+                    <div class="ai-logo">
+                        <span class="ai-spark">✨</span>
+                        <h3>Qwen-Plus Intelligence</h3>
+                    </div>
+                    <p>Contextual recommendations based on TiDB purchase history</p>
+                </div>
+
+                <div class="ai-controls">
+                    <div class="input-group">
+                        <label>Select Customer</label>
+                        <select id="customerSelector">
+                            <option value="">Select a customer...</option>
+                        </select>
+                    </div>
+                    <button id="getRecommendationBtn" class="primary-btn">Generate AI Insights</button>
+                </div>
+
+                <div id="aiLoading" class="ai-loading hidden">
+                    <div class="spinner"></div>
+                    <p>Qwen is analyzing purchase history patterns...</p>
+                </div>
+
+                <div id="aiResult" class="ai-result hidden">
+                    <div class="ai-summary">
+                        <h4>Expert Insight</h4>
+                        <p id="aiSummaryText"></p>
+                    </div>
+                    <div class="rec-grid" id="aiRecGrid">
+                        <!-- Rec cards here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
